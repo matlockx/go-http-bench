@@ -1,0 +1,9 @@
+{
+  "backend": {
+    "type": "beads",
+    "config": {
+      "workspaceDir": "/Users/martin/projects/go-http-bench",
+      "beadsDir": "/Users/martin/projects/go-http-bench/.beads"
+    }
+  }
+}

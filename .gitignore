@@ -1,0 +1,14 @@
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+
+# OpenCode
+.agent/state/       # workflow runtime state (issues, tasks, counters)
+
+# Local Go module cache (used when system GOPATH is not writable)
+.gopath/
+
+# Benchmark results (regenerated on each run)
+bench/results/

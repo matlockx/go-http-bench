@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "server",
+  "dolt_database": "go_http_bench",
+  "project_id": "bad9a247-93a2-45e9-a0b2-8301be6fc68f"
+}
