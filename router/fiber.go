@@ -1,61 +1,43 @@
 package router
 
 import (
-	"bytes"
-	"io"
-	"net/http"
-
 	"github.com/gofiber/fiber/v2"
 	"github.com/matlockx/go-http-bench/payload"
+	"github.com/valyala/fasthttp"
 )
 
 // AIDEV-NOTE: Fiber uses fasthttp, NOT net/http. It cannot serve as an
-// http.Handler. We use fiber's built-in app.Test() for benchmarking,
-// which exercises the full request lifecycle without network overhead.
-// This is the fairest way to benchmark Fiber against net/http-based routers.
-//
-// Fiber v2's Test() signature: Test(req *http.Request, msTimeout ...int)
-// Passing -1 disables the timeout.
-//
-// The POST request must set Content-Length because Fiber's app.Test() converts
-// the *http.Request to a raw HTTP/1.1 byte stream that fasthttp then parses.
-// Without Content-Length, fasthttp cannot determine the body boundary and
-// returns "error when reading request headers: EOF".
+// http.Handler. We benchmark via fasthttp.RequestCtx + app.Handler() directly,
+// which is how Fiber's own benchmarks work (see fiber/app_test.go
+// Benchmark_Communication_Flow). This exercises the full handler pipeline
+// (routing + middleware + serialization) without the massive overhead of
+// app.Test(), which serializes the request to raw HTTP bytes, pipes through
+// a goroutine, and parses back — adding ~3-5× overhead that has nothing to
+// do with Fiber's actual performance.
 
 func init() {
 	app := newFiberApp()
+	handler := app.Handler()
 
 	Register(Framework{
 		Name:     "fiber",
 		Category: CategoryFramework,
 		Handler:  nil, // Fiber doesn't use net/http
 		NativeGET: func(path string) (int, []byte, error) {
-			req, err := http.NewRequest(http.MethodGet, path, nil)
-			if err != nil {
-				return 0, nil, err
-			}
-			resp, err := app.Test(req, -1)
-			if err != nil {
-				return 0, nil, err
-			}
-			defer resp.Body.Close()
-			body, err := io.ReadAll(resp.Body)
-			return resp.StatusCode, body, err
+			ctx := &fasthttp.RequestCtx{}
+			ctx.Request.Header.SetMethod(fasthttp.MethodGet)
+			ctx.Request.SetRequestURI(path)
+			handler(ctx)
+			return ctx.Response.StatusCode(), ctx.Response.Body(), nil
 		},
 		NativePOST: func(path string, contentType string, body []byte) (int, []byte, error) {
-			req, err := http.NewRequest(http.MethodPost, path, bytes.NewReader(body))
-			if err != nil {
-				return 0, nil, err
-			}
-			req.Header.Set("Content-Type", contentType)
-			req.ContentLength = int64(len(body))
-			resp, err := app.Test(req, -1)
-			if err != nil {
-				return 0, nil, err
-			}
-			defer resp.Body.Close()
-			respBody, err := io.ReadAll(resp.Body)
-			return resp.StatusCode, respBody, err
+			ctx := &fasthttp.RequestCtx{}
+			ctx.Request.Header.SetMethod(fasthttp.MethodPost)
+			ctx.Request.SetRequestURI(path)
+			ctx.Request.Header.SetContentType(contentType)
+			ctx.Request.SetBody(body)
+			handler(ctx)
+			return ctx.Response.StatusCode(), ctx.Response.Body(), nil
 		},
 	})
 }

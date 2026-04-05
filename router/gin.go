@@ -8,6 +8,11 @@ import (
 )
 
 func init() {
+	// AIDEV-NOTE: Set release mode once at init time, not per-handler creation.
+	// In release mode, Gin uses json-iterator/go instead of encoding/json,
+	// which may give it a slight serialization advantage over stdlib-based JSON.
+	gin.SetMode(gin.ReleaseMode)
+
 	Register(Framework{
 		Name:     "gin",
 		Category: CategoryFramework,
@@ -16,11 +21,8 @@ func init() {
 }
 
 func newGinHandler() http.Handler {
-	// AIDEV-NOTE: Using gin.New() instead of gin.Default() to disable
+	// Using gin.New() instead of gin.Default() to disable
 	// logger and recovery middleware for fair benchmarking.
-	// In release mode, Gin uses json-iterator/go instead of encoding/json,
-	// which may give it a slight serialization advantage over stdlib-based JSON.
-	gin.SetMode(gin.ReleaseMode)
 	r := gin.New()
 
 	r.GET("/small/:id", func(c *gin.Context) {
