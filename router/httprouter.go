@@ -35,6 +35,7 @@ func newHTTPRouterHandler() http.Handler {
 	})
 
 	r.POST("/small", func(w http.ResponseWriter, r *http.Request, _ httprouter.Params) {
+		defer r.Body.Close()
 		var u payload.UserSmall
 		if err := json.NewDecoder(r.Body).Decode(&u); err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)
@@ -45,6 +46,7 @@ func newHTTPRouterHandler() http.Handler {
 	})
 
 	r.POST("/medium", func(w http.ResponseWriter, r *http.Request, _ httprouter.Params) {
+		defer r.Body.Close()
 		var u payload.UserMedium
 		if err := json.NewDecoder(r.Body).Decode(&u); err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)

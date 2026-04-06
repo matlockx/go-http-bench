@@ -34,6 +34,7 @@ func newChiHandler() http.Handler {
 	})
 
 	r.Post("/small", func(w http.ResponseWriter, r *http.Request) {
+		defer r.Body.Close()
 		var u payload.UserSmall
 		if err := json.NewDecoder(r.Body).Decode(&u); err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)
@@ -44,6 +45,7 @@ func newChiHandler() http.Handler {
 	})
 
 	r.Post("/medium", func(w http.ResponseWriter, r *http.Request) {
+		defer r.Body.Close()
 		var u payload.UserMedium
 		if err := json.NewDecoder(r.Body).Decode(&u); err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)

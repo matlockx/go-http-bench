@@ -41,6 +41,7 @@ func newStdlibHandler() http.Handler {
 
 	// POST /small — decode small JSON, re-encode as response
 	mux.HandleFunc("POST /small", func(w http.ResponseWriter, r *http.Request) {
+		defer r.Body.Close()
 		var u payload.UserSmall
 		if err := json.NewDecoder(r.Body).Decode(&u); err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)
@@ -52,6 +53,7 @@ func newStdlibHandler() http.Handler {
 
 	// POST /medium — decode medium JSON, re-encode as response
 	mux.HandleFunc("POST /medium", func(w http.ResponseWriter, r *http.Request) {
+		defer r.Body.Close()
 		var u payload.UserMedium
 		if err := json.NewDecoder(r.Body).Decode(&u); err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)
