@@ -11,9 +11,8 @@ Benchmark suite comparing Go HTTP frameworks and routers for JSON API performanc
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'xyChart': {'plotColorPalette': '#2563EB'}}}}%%
 xychart-beta
-    title "GET Small — ns/op (lower is better)"
-    x-axis ["fiber", "hertz", "httprouter", "gin", "stdlib", "echo", "chi", "gorilla", "huma-stdlib", "huma-chi"]
-    y-axis "Nanoseconds per operation" 0 --> 2500
+    x-axis ["fiber", "hertz", "httpr", "gin", "stdlib", "echo", "chi", "gorilla", "huma-std", "huma-chi"]
+    y-axis "ns/op" 0 --> 2500
     bar [525, 1319, 1585, 1638, 1644, 1650, 1904, 2039, 2162, 2382]
 ```
 
@@ -35,9 +34,8 @@ xychart-beta
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'xyChart': {'plotColorPalette': '#2563EB'}}}}%%
 xychart-beta
-    title "GET Medium — ns/op (lower is better)"
-    x-axis ["fiber", "httprouter", "echo", "stdlib", "gin", "chi", "hertz", "gorilla", "huma-stdlib", "huma-chi"]
-    y-axis "Nanoseconds per operation" 0 --> 4000
+    x-axis ["fiber", "httpr", "echo", "stdlib", "gin", "chi", "hertz", "gorilla", "huma-std", "huma-chi"]
+    y-axis "ns/op" 0 --> 4000
     bar [1606, 2776, 2796, 2844, 2885, 3062, 3235, 3252, 3489, 3700]
 ```
 
@@ -59,9 +57,8 @@ xychart-beta
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'xyChart': {'plotColorPalette': '#2563EB'}}}}%%
 xychart-beta
-    title "POST Small — ns/op (lower is better)"
-    x-axis ["fiber", "hertz", "httprouter", "stdlib", "echo", "gin", "chi", "gorilla", "huma-stdlib", "huma-chi"]
-    y-axis "Nanoseconds per operation" 0 --> 4000
+    x-axis ["fiber", "hertz", "httpr", "stdlib", "echo", "gin", "chi", "gorilla", "huma-std", "huma-chi"]
+    y-axis "ns/op" 0 --> 4000
     bar [1102, 1796, 2345, 2421, 2480, 2531, 2555, 2719, 3692, 3789]
 ```
 
@@ -83,9 +80,8 @@ xychart-beta
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'xyChart': {'plotColorPalette': '#2563EB'}}}}%%
 xychart-beta
-    title "POST Medium — ns/op (lower is better)"
-    x-axis ["hertz", "fiber", "httprouter", "echo", "stdlib", "chi", "gin", "gorilla", "huma-stdlib", "huma-chi"]
-    y-axis "Nanoseconds per operation" 0 --> 16000
+    x-axis ["hertz", "fiber", "httpr", "echo", "stdlib", "chi", "gin", "gorilla", "huma-std", "huma-chi"]
+    y-axis "ns/op" 0 --> 16000
     bar [5243, 6624, 8301, 8414, 8433, 8510, 8660, 8758, 15654, 15741]
 ```
 
@@ -107,8 +103,7 @@ xychart-beta
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'xyChart': {'plotColorPalette': '#2563EB'}}}}%%
 xychart-beta
-    title "Allocations per operation — POST Medium (lower is better)"
-    x-axis ["fiber", "httprouter", "stdlib", "echo", "gin", "chi", "gorilla", "hertz", "huma-stdlib", "huma-chi"]
+    x-axis ["fiber", "httpr", "stdlib", "echo", "gin", "chi", "gorilla", "hertz", "huma-std", "huma-chi"]
     y-axis "allocs/op" 0 --> 210
     bar [57, 72, 72, 73, 73, 74, 79, 83, 198, 200]
 ```
