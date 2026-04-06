@@ -10,5 +10,5 @@
 # Local Go module cache (used when system GOPATH is not writable)
 .gopath/
 
-# Benchmark results (regenerated on each run)
+# Benchmark transient output (regenerated on each run; history lives in results/)
 bench/results/

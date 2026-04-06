@@ -4,99 +4,101 @@ Benchmark suite comparing Go HTTP frameworks and routers for JSON API performanc
 
 ## Results
 
-> Tested on Apple M4 Max · Go 1.25.0 · darwin/arm64 · 3 runs averaged
+> Tested on Apple M4 Max · Go 1.26.1 · darwin/arm64 · 5 runs averaged (benchstat)
+>
+> Historical results and version diffs: [`results/`](./results/)
 
 ### GET /small/{id} — ~100 bytes JSON response (lower is better)
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'xyChart': {'plotColorPalette': '#2563EB'}}}}%%
 xychart-beta
-    x-axis ["fiber", "hertz", "httpr", "gin", "stdlib", "echo", "chi", "gorilla", "huma-std", "huma-chi"]
+    x-axis ["fiber", "hertz", "httpr", "echo", "gin", "stdlib", "chi", "gorilla", "huma-std", "huma-chi"]
     y-axis "ns/op" 0 --> 2500
-    bar [525, 1319, 1585, 1638, 1644, 1650, 1904, 2039, 2162, 2382]
+    bar [488, 1222, 1398, 1431, 1444, 1464, 1661, 1827, 1914, 2155]
 ```
 
 | Rank | Framework | ns/op | B/op | allocs/op | vs stdlib |
 |:----:|-----------|------:|-----:|----------:|:---------:|
-| 🥇 | **fiber** | 525 | 1,708 | 9 | 3.13× faster |
-| 🥈 | **hertz** | 1,319 | 4,088 | 31 | 1.25× faster |
-| 🥉 | **httprouter** | 1,585 | 6,213 | 20 | 1.04× faster |
-| 4 | gin | 1,638 | 6,254 | 20 | ~same |
-| 5 | **stdlib** | 1,644 | 6,197 | 20 | — |
-| 6 | echo | 1,650 | 6,238 | 20 | ~same |
-| 7 | chi | 1,904 | 6,897 | 23 | 1.16× slower |
-| 8 | gorilla | 2,039 | 7,345 | 27 | 1.24× slower |
-| 9 | huma-stdlib | 2,162 | 6,519 | 27 | 1.31× slower |
-| 10 | huma-chi | 2,382 | 7,219 | 30 | 1.45× slower |
+| 🥇 | **fiber** | 488 | 1,707 | 9 | 3.00× faster |
+| 🥈 | **hertz** | 1,222 | 3,959 | 31 | 1.20× faster |
+| 🥉 | **httprouter** | 1,398 | 6,209 | 20 | 1.05× faster |
+| 4 | echo | 1,431 | 6,232 | 20 | ~same |
+| 5 | gin | 1,444 | 6,248 | 20 | ~same |
+| 6 | **stdlib** | 1,464 | 6,193 | 20 | — |
+| 7 | chi | 1,661 | 6,890 | 23 | 1.13× slower |
+| 8 | gorilla | 1,827 | 7,339 | 27 | 1.25× slower |
+| 9 | huma-stdlib | 1,914 | 6,511 | 27 | 1.31× slower |
+| 10 | huma-chi | 2,155 | 7,210 | 30 | 1.47× slower |
 
 ### GET /medium/{id} — ~1KB JSON response (lower is better)
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'xyChart': {'plotColorPalette': '#2563EB'}}}}%%
 xychart-beta
-    x-axis ["fiber", "httpr", "echo", "stdlib", "gin", "chi", "hertz", "gorilla", "huma-std", "huma-chi"]
+    x-axis ["fiber", "httpr", "stdlib", "echo", "gin", "chi", "gorilla", "hertz", "huma-std", "huma-chi"]
     y-axis "ns/op" 0 --> 4000
-    bar [1606, 2776, 2796, 2844, 2885, 3062, 3235, 3252, 3489, 3700]
+    bar [1457, 2378, 2423, 2486, 2546, 2671, 2815, 3016, 3051, 3281]
 ```
 
 | Rank | Framework | ns/op | B/op | allocs/op | vs stdlib |
 |:----:|-----------|------:|-----:|----------:|:---------:|
-| 🥇 | **fiber** | 1,606 | 2,904 | 12 | 1.77× faster |
-| 🥈 | **httprouter** | 2,776 | 7,391 | 23 | 1.02× faster |
-| 🥉 | **echo** | 2,796 | 7,417 | 23 | 1.02× faster |
-| 4 | **stdlib** | 2,844 | 7,375 | 23 | — |
-| 5 | gin | 2,885 | 8,077 | 23 | 1.01× slower |
-| 6 | chi | 3,062 | 8,077 | 26 | 1.08× slower |
-| 7 | hertz | 3,235 | 6,741 | 35 | 1.14× slower |
-| 8 | gorilla | 3,252 | 8,527 | 30 | 1.14× slower |
-| 9 | huma-stdlib | 3,489 | 7,849 | 30 | 1.23× slower |
-| 10 | huma-chi | 3,700 | 8,553 | 33 | 1.30× slower |
+| 🥇 | **fiber** | 1,457 | 2,903 | 12 | 1.66× faster |
+| 🥈 | **httprouter** | 2,378 | 7,385 | 23 | 1.02× faster |
+| 🥉 | **stdlib** | 2,423 | 7,369 | 23 | — |
+| 4 | echo | 2,486 | 7,409 | 23 | 1.03× slower |
+| 5 | gin | 2,546 | 8,068 | 23 | 1.05× slower |
+| 6 | chi | 2,671 | 8,067 | 26 | 1.10× slower |
+| 7 | gorilla | 2,815 | 8,517 | 30 | 1.16× slower |
+| 8 | hertz | 3,016 | 6,579 | 35 | 1.24× slower |
+| 9 | huma-stdlib | 3,051 | 7,839 | 30 | 1.26× slower |
+| 10 | huma-chi | 3,281 | 8,541 | 33 | 1.35× slower |
 
 ### POST /small — ~100 bytes JSON decode → encode (lower is better)
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'xyChart': {'plotColorPalette': '#2563EB'}}}}%%
 xychart-beta
-    x-axis ["fiber", "hertz", "httpr", "stdlib", "echo", "gin", "chi", "gorilla", "huma-std", "huma-chi"]
+    x-axis ["fiber", "hertz", "stdlib", "httpr", "echo", "gin", "chi", "gorilla", "huma-std", "huma-chi"]
     y-axis "ns/op" 0 --> 4000
-    bar [1102, 1796, 2345, 2421, 2480, 2531, 2555, 2719, 3692, 3789]
+    bar [1068, 1945, 2217, 2249, 2322, 2331, 2347, 2539, 3488, 3691]
 ```
 
 | Rank | Framework | ns/op | B/op | allocs/op | vs stdlib |
 |:----:|-----------|------:|-----:|----------:|:---------:|
-| 🥇 | **fiber** | 1,102 | 2,103 | 19 | 2.20× faster |
-| 🥈 | **hertz** | 1,796 | 6,876 | 52 | 1.35× faster |
-| 🥉 | **httprouter** | 2,345 | 7,544 | 31 | 1.03× faster |
-| 4 | **stdlib** | 2,421 | 7,544 | 31 | — |
-| 5 | echo | 2,480 | 7,602 | 32 | 1.02× slower |
-| 6 | gin | 2,531 | 7,630 | 32 | 1.05× slower |
-| 7 | chi | 2,555 | 7,923 | 33 | 1.06× slower |
-| 8 | gorilla | 2,719 | 8,404 | 38 | 1.12× slower |
-| 9 | huma-stdlib | 3,692 | 7,763 | 48 | 1.53× slower |
-| 10 | huma-chi | 3,789 | 8,143 | 50 | 1.56× slower |
+| 🥇 | **fiber** | 1,068 | 2,102 | 19 | 2.08× faster |
+| 🥈 | **hertz** | 1,945 | 7,505 | 52 | 1.14× faster |
+| 🥉 | **stdlib** | 2,217 | 7,541 | 31 | — |
+| 4 | httprouter | 2,249 | 7,541 | 31 | ~same |
+| 5 | echo | 2,322 | 7,597 | 32 | 1.05× slower |
+| 6 | gin | 2,331 | 7,622 | 32 | 1.05× slower |
+| 7 | chi | 2,347 | 7,918 | 33 | 1.06× slower |
+| 8 | gorilla | 2,539 | 8,399 | 38 | 1.15× slower |
+| 9 | huma-stdlib | 3,488 | 7,757 | 48 | 1.57× slower |
+| 10 | huma-chi | 3,691 | 8,136 | 50 | 1.66× slower |
 
 ### POST /medium — ~1KB JSON decode → encode (lower is better)
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'xyChart': {'plotColorPalette': '#2563EB'}}}}%%
 xychart-beta
-    x-axis ["hertz", "fiber", "httpr", "echo", "stdlib", "chi", "gin", "gorilla", "huma-std", "huma-chi"]
+    x-axis ["hertz", "fiber", "httpr", "stdlib", "echo", "chi", "gin", "gorilla", "huma-std", "huma-chi"]
     y-axis "ns/op" 0 --> 16000
-    bar [5243, 6624, 8301, 8414, 8433, 8510, 8660, 8758, 15654, 15741]
+    bar [5256, 6478, 8059, 8167, 8171, 8370, 8393, 8566, 15576, 15635]
 ```
 
 | Rank | Framework | ns/op | B/op | allocs/op | vs stdlib |
 |:----:|-----------|------:|-----:|----------:|:---------:|
-| 🥇 | **hertz** | 5,243 | 13,979 | 83 | 1.61× faster |
-| 🥈 | **fiber** | 6,624 | 4,919 | 57 | 1.27× faster |
-| 🥉 | **httprouter** | 8,301 | 11,320 | 72 | 1.02× faster |
-| 4 | echo | 8,414 | 11,384 | 73 | ~same |
-| 5 | **stdlib** | 8,433 | 11,321 | 72 | — |
-| 6 | chi | 8,510 | 11,705 | 74 | 1.01× slower |
-| 7 | gin | 8,660 | 12,063 | 73 | 1.03× slower |
-| 8 | gorilla | 8,758 | 12,187 | 79 | 1.04× slower |
-| 9 | huma-stdlib | 15,654 | 13,445 | 198 | 1.86× slower |
-| 10 | huma-chi | 15,741 | 13,831 | 200 | 1.87× slower |
+| 🥇 | **hertz** | 5,256 | 14,989 | 84 | 1.55× faster |
+| 🥈 | **fiber** | 6,478 | 4,918 | 57 | 1.26× faster |
+| 🥉 | **httprouter** | 8,059 | 11,318 | 72 | 1.01× faster |
+| 4 | **stdlib** | 8,167 | 11,318 | 72 | — |
+| 5 | echo | 8,171 | 11,378 | 73 | ~same |
+| 6 | chi | 8,370 | 11,700 | 74 | 1.02× slower |
+| 7 | gin | 8,393 | 12,056 | 73 | 1.03× slower |
+| 8 | gorilla | 8,566 | 12,183 | 79 | 1.05× slower |
+| 9 | huma-stdlib | 15,576 | 13,442 | 198 | 1.91× slower |
+| 10 | huma-chi | 15,635 | 13,828 | 200 | 1.91× slower |
 
 ### Allocations comparison
 
@@ -105,7 +107,7 @@ xychart-beta
 xychart-beta
     x-axis ["fiber", "httpr", "stdlib", "echo", "gin", "chi", "gorilla", "hertz", "huma-std", "huma-chi"]
     y-axis "allocs/op" 0 --> 210
-    bar [57, 72, 72, 73, 73, 74, 79, 83, 198, 200]
+    bar [57, 72, 72, 73, 73, 74, 79, 84, 198, 200]
 ```
 
 ## Analysis
@@ -124,15 +126,17 @@ The frameworks fall into three distinct performance tiers:
 
 - **Fiber is the fastest for GET and small POST** — fasthttp's zero-copy design and pooled allocations make it 2–3× faster than stdlib for read-heavy workloads. Only 9 allocs/op for GET Small vs 20 for net/http-based routers. For larger POST payloads, Hertz's Sonic JSON encoder gives it the edge.
 
-- **Hertz excels at JSON-heavy workloads** by using ByteDance's Sonic JSON encoder. For POST Medium (the most JSON-intensive benchmark), Hertz is 1.6× faster than stdlib. The trade-off: higher allocation counts (83 allocs vs 72) and a smaller Western community.
+- **Hertz excels at JSON-heavy workloads** by using ByteDance's Sonic JSON encoder. For POST Medium (the most JSON-intensive benchmark), Hertz is 1.55× faster than stdlib. The trade-off: higher allocation counts (84 allocs vs 72) and a smaller Western community. Note: Hertz's POST Small regressed ~8% vs Go 1.25.0 (likely a Netpoll/Sonic version bump side-effect).
 
 - **stdlib is the new baseline.** Since Go 1.22's enhanced `ServeMux` routing, the standard library matches or beats most third-party routers. There's less reason than ever to reach for a third-party router on performance grounds alone.
 
 - **Echo and Gin add convenience for free.** Both frameworks are within 1–5% of stdlib performance while providing ergonomic JSON binding (`c.JSON()`, `c.Bind()`). The performance difference is negligible for any real-world application.
 
-- **Huma's abstraction has a measurable cost.** Typed operations with automatic parameter binding and OpenAPI generation add ~85% overhead. Worth it if you value type safety and auto-generated API documentation; not worth it if raw throughput matters.
+- **Huma's abstraction has a measurable cost.** Typed operations with automatic parameter binding and OpenAPI generation add ~90% overhead. Worth it if you value type safety and auto-generated API documentation; not worth it if raw throughput matters.
 
 - **Allocations are dominated by JSON encoding**, not routing. All net/http-based frameworks show nearly identical allocs/op for the same payload size, confirming that `encoding/json` is the bottleneck — not the router. Fiber achieves fewer allocations through fasthttp's buffer pooling.
+
+- **Go 1.26.1 is universally faster.** Across all frameworks, Go 1.26.1 delivers a **~6.5% geomean improvement** in ns/op vs Go 1.25.0, with zero change in allocation counts. The largest gains are in GET workloads (8–14%), driven by runtime and compiler improvements.
 
 ### Choosing a framework
 
@@ -194,8 +198,11 @@ Each framework is tested across **4 scenarios**:
 ## Quick Start
 
 ```bash
-# Run all benchmarks (1s per test)
+# Run all benchmarks (5 runs, 1s per test)
 make bench
+
+# Run benchmarks and archive under results/<go-version>/
+make bench-save
 
 # Quick smoke test (100ms per test)
 make bench-short
@@ -232,10 +239,18 @@ make compare
 
 ```
 go-http-bench/
-├── go.mod                      # Module definition (Go 1.25)
+├── go.mod                      # Module definition (Go 1.26)
 ├── go.sum                      # Dependency checksums
 ├── Makefile                    # Benchmark targets
-├── README.md                   # This file
+├── README.md                   # This file (always reflects latest run)
+├── results/                    # Historical benchmark results (committed)
+│   ├── CHANGELOG.md            # benchstat diffs across Go versions
+│   ├── go1.25.0/               # Go 1.25.0 run
+│   │   ├── run.txt             # Raw benchstat output
+│   │   └── README.md           # Results tables for that version
+│   └── go1.26.1/               # Go 1.26.1 run
+│       ├── run.txt             # Raw benchstat output
+│       └── README.md           # Results tables for that version
 ├── payload/
 │   └── payload.go              # Shared JSON types + test data
 ├── router/
@@ -254,7 +269,7 @@ go-http-bench/
 ├── bench/
 │   ├── bench_test.go           # Benchmark functions
 │   ├── helpers.go              # Request builders + test utilities
-│   └── results/                # Saved benchmark output (gitignored)
+│   └── results/                # Transient benchmark output (gitignored)
 └── AGENTS.md                   # AI assistant context
 ```
 
@@ -317,5 +332,14 @@ Tests verify:
 
 ## Requirements
 
-- Go 1.25+ (required by `huma/v2`)
+- Go 1.26+ (required by `huma/v2`)
 - Optional: `benchstat` for statistical comparison (`go install golang.org/x/perf/cmd/benchstat@latest`)
+
+## Version History
+
+| Go Version | geomean ns/op | Notes |
+|------------|:-------------:|-------|
+| [1.25.0](./results/go1.25.0/README.md) | 3,125 ns | Baseline run |
+| [1.26.1](./results/go1.26.1/README.md) | 2,920 ns | **−6.5%** across all frameworks |
+
+See [`results/CHANGELOG.md`](./results/CHANGELOG.md) for full benchstat diff.

@@ -7,11 +7,15 @@ GOPATH_LOCAL := $(CURDIR)/.gopath
 export GOPATH := $(GOPATH_LOCAL)
 export GOMODCACHE := $(GOPATH_LOCAL)/pkg/mod
 
-BENCH_FLAGS ?= -benchmem -count=1 -benchtime=1s
+BENCH_FLAGS ?= -benchmem -count=5 -benchtime=1s
 BENCH_PKG   := ./bench/
 BENCH_OUT   := bench/results
+RESULTS_DIR := results
 
-.PHONY: help bench bench-get bench-post bench-routers bench-frameworks compare test build clean tidy
+# Detect current Go version for bench-save target (e.g. go1.26.1)
+GO_VERSION  := $(shell go version | awk '{print $$3}')
+
+.PHONY: help bench bench-get bench-post bench-routers bench-frameworks bench-save compare test build clean tidy
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | \
@@ -20,6 +24,17 @@ help: ## Show this help
 bench: ## Run all benchmarks
 	@mkdir -p $(BENCH_OUT)
 	go test -bench=. $(BENCH_FLAGS) $(BENCH_PKG) | tee $(BENCH_OUT)/all.txt
+
+bench-save: ## Run benchmarks and archive results under results/$(GO_VERSION)/
+	@mkdir -p $(RESULTS_DIR)/$(GO_VERSION)
+	go test -bench=. $(BENCH_FLAGS) $(BENCH_PKG) | tee $(RESULTS_DIR)/$(GO_VERSION)/run.txt
+	@echo ""
+	@echo "Saved to $(RESULTS_DIR)/$(GO_VERSION)/run.txt"
+	@if ls $(RESULTS_DIR)/*/run.txt 2>/dev/null | grep -v $(GO_VERSION) | head -1 | grep -q .; then \
+		prev=$$(ls $(RESULTS_DIR)/*/run.txt 2>/dev/null | grep -v $(GO_VERSION) | tail -1); \
+		echo "Comparing against $$prev ..."; \
+		benchstat $$prev $(RESULTS_DIR)/$(GO_VERSION)/run.txt | tee $(RESULTS_DIR)/$(GO_VERSION)/diff.txt; \
+	fi
 
 bench-get: ## Run only GET benchmarks
 	@mkdir -p $(BENCH_OUT)
@@ -40,10 +55,10 @@ bench-frameworks: ## Run benchmarks for frameworks only
 bench-short: ## Run quick benchmarks (100ms per test)
 	go test -bench=. -benchmem -count=1 -benchtime=100ms $(BENCH_PKG)
 
-compare: ## Run benchmarks twice and compare with benchstat
+compare: ## Run benchmarks (5 runs) and summarise with benchstat
 	@command -v benchstat >/dev/null 2>&1 || { echo "Install benchstat: go install golang.org/x/perf/cmd/benchstat@latest"; exit 1; }
 	@mkdir -p $(BENCH_OUT)
-	go test -bench=. $(BENCH_FLAGS) -count=5 $(BENCH_PKG) | tee $(BENCH_OUT)/run.txt
+	go test -bench=. $(BENCH_FLAGS) $(BENCH_PKG) | tee $(BENCH_OUT)/run.txt
 	benchstat $(BENCH_OUT)/run.txt
 
 build: ## Build all packages (verify compilation)
