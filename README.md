@@ -9,7 +9,6 @@ Benchmark suite comparing Go HTTP frameworks and routers for JSON API performanc
 ### GET /small/{id} — ~100 bytes JSON response (lower is better)
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#4CAF50'}}}%%
 xychart-beta
     title "GET Small — ns/op (lower is better)"
     x-axis ["fiber", "hertz", "httprouter", "gin", "stdlib", "echo", "chi", "gorilla", "huma-stdlib", "huma-chi"]
