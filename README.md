@@ -9,6 +9,7 @@ Benchmark suite comparing Go HTTP frameworks and routers for JSON API performanc
 ### GET /small/{id} — ~100 bytes JSON response (lower is better)
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'xyChart': {'plotColorPalette': '#2563EB'}}}}%%
 xychart-beta
     title "GET Small — ns/op (lower is better)"
     x-axis ["fiber", "hertz", "httprouter", "gin", "stdlib", "echo", "chi", "gorilla", "huma-stdlib", "huma-chi"]
@@ -32,6 +33,7 @@ xychart-beta
 ### GET /medium/{id} — ~1KB JSON response (lower is better)
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'xyChart': {'plotColorPalette': '#2563EB'}}}}%%
 xychart-beta
     title "GET Medium — ns/op (lower is better)"
     x-axis ["fiber", "httprouter", "echo", "stdlib", "gin", "chi", "hertz", "gorilla", "huma-stdlib", "huma-chi"]
@@ -55,6 +57,7 @@ xychart-beta
 ### POST /small — ~100 bytes JSON decode → encode (lower is better)
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'xyChart': {'plotColorPalette': '#2563EB'}}}}%%
 xychart-beta
     title "POST Small — ns/op (lower is better)"
     x-axis ["fiber", "hertz", "httprouter", "stdlib", "echo", "gin", "chi", "gorilla", "huma-stdlib", "huma-chi"]
@@ -78,6 +81,7 @@ xychart-beta
 ### POST /medium — ~1KB JSON decode → encode (lower is better)
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'xyChart': {'plotColorPalette': '#2563EB'}}}}%%
 xychart-beta
     title "POST Medium — ns/op (lower is better)"
     x-axis ["hertz", "fiber", "httprouter", "echo", "stdlib", "chi", "gin", "gorilla", "huma-stdlib", "huma-chi"]
@@ -101,6 +105,7 @@ xychart-beta
 ### Allocations comparison
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'xyChart': {'plotColorPalette': '#2563EB'}}}}%%
 xychart-beta
     title "Allocations per operation — POST Medium (lower is better)"
     x-axis ["fiber", "httprouter", "stdlib", "echo", "gin", "chi", "gorilla", "hertz", "huma-stdlib", "huma-chi"]
