@@ -243,6 +243,13 @@ go-http-bench/
 ├── go.sum                      # Dependency checksums
 ├── Makefile                    # Benchmark targets
 ├── README.md                   # This file (always reflects latest run)
+├── docs/
+│   └── architecture/
+│       └── adr/                # Architecture Decision Records
+│           ├── TEMPLATE.md     # ADR template
+│           ├── ADR-001-...     # Benchmark suite architecture
+│           ├── ADR-002-...     # Native handler benchmarking
+│           └── ADR-003-...     # Results archiving convention
 ├── results/                    # Historical benchmark results (committed)
 │   ├── CHANGELOG.md            # benchstat diffs across Go versions
 │   ├── go1.25.0/               # Go 1.25.0 run
